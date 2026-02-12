@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrashCars | Аукцион битых авто</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Иконки -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header>
+        <div class="logo" onclick="showCatalog()">
+            <i class="fas fa-car-crash"></i> CrashCars
+        </div>
+        <div class="user-panel">
+            <div class="user-info">
+                <span id="username">AlexDriver</span>
+                <span class="status">Verified Buyer</span>
+            </div>
+            <div class="balance-box">
+                <small>Баланс</small>
+                <div class="money">$<span id="balance">50000</span></div>
+            </div>
+            <button class="btn-deposit" onclick="showDepositView()">
+    <i class="fas fa-plus"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Секция 1: КАТАЛОГ (Видна по умолчанию) -->
+        <section id="catalog-view">
+            <div class="hero">
+                <h1>Найди свой проект</h1>
+                <p>Ежедневное обновление лотов со страховых аукционов США</p>
+            </div>
+            <div id="lots-grid" class="grid">Loading...</div>
+        </section>
+
+        <!-- Секция 2: КОМНАТА ТОРГОВ (Скрыта) -->
+        <section id="lot-view" class="hidden">
+            <button class="btn-back" onclick="showCatalog()">
+                <i class="fas fa-arrow-left"></i> Назад к списку
+            </button>
+
+            <div class="lot-container">
+                <!-- Левая колонка: Фото и Инфо -->
+                <div class="lot-main">
+                    <div class="gallery">
+                        <img id="main-image" src="" alt="Main Car">
+                        <div id="thumbnails" class="thumbnails"></div>
+                    </div>
+                    <div class="lot-details">
+                        <h2 id="lot-title">Car Name</h2>
+                        <p id="lot-desc">Description...</p>
+                        <div class="tags">
+                            <span class="tag" id="lot-damage">Damage</span>
+                            <span class="tag warning">Run & Drive</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Торги -->
+                <div class="bidding-panel">
+                    <div class="timer-box">
+                        <small>До конца торгов:</small>
+                        <div id="timer" class="timer">00:00:00</div>
+                    </div>
+
+                    <div class="current-price-box">
+                        <small>Текущая ставка:</small>
+                        <div class="price">$<span id="lot-price">0</span></div>
+                    </div>
+
+                    <div class="bid-controls">
+                        <button class="btn-bid" onclick="placeBid()">
+                            Сделать ставку (+$500)
+                        </button>
+                    </div>
+
+                    <div class="bid-history">
+                        <h3>Живая лента</h3>
+                        <ul id="history-list">
+                            <!-- Сюда попадут ставки -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+                <!-- Секция 3: ПОПОЛНЕНИЕ БАЛАНСА (Скрыта) -->
+        <section id="deposit-view" class="hidden">
+            <button class="btn-back" onclick="showCatalog()">
+                <i class="fas fa-arrow-left"></i> Отмена
+            </button>
+
+            <div class="payment-container">
+                <h2>Пополнение баланса</h2>
+                
+                <div class="payment-layout">
+                    <!-- Визуализация карты -->
+                    <div class="credit-card">
+                        <div class="card-chip"></div>
+                        <div class="card-number">0000 0000 0000 0000</div>
+                        <div class="card-meta">
+                            <div class="card-holder">
+                                <label>Card Holder</label>
+                                <div>ALEX DRIVER</div>
+                            </div>
+                            <div class="card-expires">
+                                <label>Expires</label>
+                                <div>12/28</div>
+                            </div>
+                        </div>
+                        <div class="card-logo">VISA</div>
+                    </div>
+
+                    <!-- Форма ввода -->
+                    <form class="payment-form" onsubmit="processDeposit(event)">
+                        <div class="input-group">
+                            <label>Номер карты</label>
+                            <input type="text" placeholder="4276 0000 0000 0000" maxlength="19">
+                        </div>
+                        
+                        <div class="row">
+                            <div class="input-group">
+                                <label>Срок действия</label>
+                                <input type="text" placeholder="MM/YY" maxlength="5">
+                            </div>
+                            <div class="input-group">
+                                <label>CVV</label>
+                                <input type="password" placeholder="123" maxlength="3">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Сумма пополнения ($)</label>
+                            <input type="number" id="deposit-amount" placeholder="5000" min="100" required>
+                        </div>
+
+                        <button type="submit" class="btn-pay">
+                            Оплатить <i class="fas fa-lock"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="toast">Уведомление...</div>
+    <script src="script.js"></script>
+</body>
+</html>
+
